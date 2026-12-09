@@ -50,10 +50,23 @@
   @media (max-width: 460px) {
     .phone-shell {
       width: 100vw;
+      height: 100vh;
       height: 100dvh;
       border-radius: 0;
       box-shadow: none;
     }
+    .top-header { padding: max(8px, env(safe-area-inset-top)) 10px 6px; }
+    .icon-btn { width: 30px; height: 30px; font-size: 14px; }
+    .level-title { font-size: 16px; gap: 5px; }
+    .progress-pill { padding: 3px 8px; font-size: 11px; }
+    .board-frame { margin: 6px 10px 0; padding: 6px; }
+    .board-canvas-wrap { width: min(100%, 42dvh); margin: 0 auto; }
+    .parking-zone { padding: 8px 10px 6px; gap: 5px; }
+    .slot { height: 66px; }
+    .car-btn { height: 62px; }
+    .car-unit { width: 48px; height: 60px; }
+    .car-num { top: 19px; font-size: 14px; }
+    .booster-orb { width: 42px; height: 42px; font-size: 19px; }
   }
 
   /* 顶部兔耳/猫耳边框与关卡标题 */
@@ -98,6 +111,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
   }
   .diff-tag {
     font-size: 11px;
@@ -106,6 +120,7 @@
     border-radius: 999px;
     color: #fff;
     text-shadow: none;
+    white-space: nowrap;
   }
   .diff-tag.easy { background: #22c55e; }
   .diff-tag.normal { background: #3b82f6; }
@@ -125,7 +140,8 @@
     color: #4f577a;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    white-space: nowrap;
   }
   .progress-pill b { color: #7048e8; }
 
@@ -865,9 +881,9 @@
   const COLOR_KEYS = Object.keys(COLORS);
 
   const DIFF_CFG = {
-    easy:   { label: '轻松', colorMin: 6, colorMax: 7, swapSteps: 3,  mysteryRate: 0.14, patchMin: 2, patchMax: 4, capMin: 22, capMax: 34, tries: 2 },
-    normal: { label: '适中', colorMin: 8, colorMax: 9, swapSteps: 7,  mysteryRate: 0.25, patchMin: 1, patchMax: 3, capMin: 18, capMax: 31, tries: 4 },
-    hard:   { label: '烧脑', colorMin: 9, colorMax: 10, swapSteps: 14, mysteryRate: 0.36, patchMin: 1, patchMax: 2, capMin: 15, capMax: 27, tries: 6 }
+    easy:   { label: '轻松', colorMin: 7, colorMax: 8,  swapSteps: 6,  mysteryRate: 0.20, patchMin: 2, patchMax: 3, capMin: 18, capMax: 30, tries: 4 },
+    normal: { label: '适中', colorMin: 9, colorMax: 10, swapSteps: 12, mysteryRate: 0.32, patchMin: 1, patchMax: 2, capMin: 15, capMax: 26, tries: 8 },
+    hard:   { label: '烧脑', colorMin: 10, colorMax: 10, swapSteps: 22, mysteryRate: 0.45, patchMin: 1, patchMax: 2, capMin: 12, capMax: 23, tries: 12 }
   };
 
   function mulberry32(seed) {
@@ -931,7 +947,7 @@
     }
 
     // 2. 叠加对称像素图案印章（难度越高，碎块交错越深）
-    const stampCount = diff === 'easy' ? 9 : diff === 'normal' ? 15 : 24;
+    const stampCount = diff === 'easy' ? 14 : diff === 'normal' ? 22 : 34;
     for (let s = 0; s < stampCount; s++) {
       const ch = pool[1 + (s % (pool.length - 1))];
       const cy = 2 + Math.floor(rng() * (GRID_SIZE - 4));
