@@ -14,9 +14,6 @@ targets:
         excludes:
           - "Info.plist"
           - "Resources/**"
-          - "LaunchScreen.storyboard"
-      - path: PixelCarGame/LaunchScreen.storyboard
-        buildPhase: resources
       - path: PixelCarGame/Resources/index.html
         buildPhase: resources
     info:

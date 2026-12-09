@@ -44,6 +44,7 @@ jobs:
           cp -R build/PixelCarGame.xcarchive/Products/Applications/PixelCarGame.app build/Payload/
           ls -lh build/Payload/PixelCarGame.app
           test -f build/Payload/PixelCarGame.app/index.html
+          test -d build/Payload/PixelCarGame.app/LaunchScreen.storyboardc
           cd build && zip -r PixelCarGame-unsigned.ipa Payload
 
       - name: Upload IPA artifact
