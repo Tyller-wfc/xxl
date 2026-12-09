@@ -42,6 +42,8 @@ jobs:
         run: |
           mkdir -p build/Payload
           cp -R build/PixelCarGame.xcarchive/Products/Applications/PixelCarGame.app build/Payload/
+          ls -lh build/Payload/PixelCarGame.app
+          test -f build/Payload/PixelCarGame.app/index.html
           cd build && zip -r PixelCarGame-unsigned.ipa Payload
 
       - name: Upload IPA artifact

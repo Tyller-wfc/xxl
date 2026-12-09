@@ -12,12 +12,10 @@ targets:
     sources:
       - path: PixelCarGame
         excludes:
-          - "Resources/**"
           - "Info.plist"
-          - "Assets.xcassets/**"
-    resources:
-      - path: PixelCarGame/Assets.xcassets
-      - path: PixelCarGame/Resources
+          - "Resources/**"
+      - path: PixelCarGame/Resources/index.html
+        buildPhase: resources
     info:
       path: PixelCarGame/Info.plist
     settings:
